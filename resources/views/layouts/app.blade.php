@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
+    <title>MSWD GAD System</title>
+
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+
+<style>
+/* ================= ROOT VARIABLES ================= */
+:root {
+    --sidebar-bg: #0b1b3a;
+    --sidebar-width: 230px;
+    --topbar-bg: #1e3a8a;
+    --topbar-height: 60px;
+    --footer-height: 40px;
+    --accent-blue: #2563eb;
+    --bg-gray: #f4f6f8;
+    --text-main: #111827;
+    --transition-speed: 0.25s;
+}
+
+/* ================= RESET ================= */
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--bg-gray);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: var(--text-main);
+    line-height: 1.5;
+}
+
+/* ================= LOADING ================= */
+#loadingScreen {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, var(--sidebar-bg), var(--topbar-bg));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    z-index: 9999;
+    color: #fff;
+}
+
+.loader-circle {
+    width: 48px;
+    height: 48px;
+    border: 4px solid rgba(255,255,255,0.1);
+    border-top: 4px solid #fff;
+    border-radius: 50%;
+    animation: spin 0.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    margin-bottom: 1rem;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ================= SIDEBAR ================= */
+.sidebar {
+    width: var(--sidebar-width);
+    background: var(--sidebar-bg);
+    position: fixed;
+    top: 0; bottom: 0; left: 0;
+    display: flex;
+    flex-direction: column;
+    z-index: 1100;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+}
+
+.sidebar-content {
+    flex: 1;
+    overflow-y: auto;
+    padding-top: calc(var(--topbar-height) + 10px);
+}
+
+.sidebar-footer {
+    padding: 12px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    background: rgba(0,0,0,0.2);
+}
+
+.sidebar-title {
+    padding: 12px 20px 6px;
+    font-size: 10px;
+    font-weight: 800;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    margin: 2px 10px;
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: all var(--transition-speed);
+}
+
+.sidebar a:hover {
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+}
+
+.sidebar a.active {
+    background: var(--accent-blue);
+    color: #fff;
+}
+
+.sidebar-icon {
+    width: 18px;
+    height: 18px;
+    filter: brightness(0) invert(1);
+    opacity: 0.8;
+}
+
+.menu-arrow {
+    margin-left: auto;
+    transition: transform 0.3s ease;
+    font-style: normal;
+}
+
+.open .menu-arrow { transform: rotate(90deg); }
+
+.sub-menu {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+    background: rgba(0,0,0,0.15);
+}
+
+.sub-menu.show { max-height: 800px; }
+
+.sub-menu a {
+    padding-left: 45px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.65);
+}
+
+/* ================= TOPBAR ================= */
+.topbar {
+    position: fixed;
+    top: 0; left: var(--sidebar-width); right: 0;
+    height: var(--topbar-height);
+    background: var(--topbar-bg);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    z-index: 1050;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.topbar-logo {
+    width: 40px;
+    height: 40px;
+    background: #fff;
+    border-radius: 8px;
+    padding: 3px;
+}
+
+.topbar-logo img {
+    width: 100%; height: 100%;
+    object-fit: contain;
+}
+
+/* ================= USER DROPDOWN ================= */
+.user-menu { position: relative; width: 100%; }
+
+.user-btn {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: #fff;
+    padding: 10px 14px;
+    text-align: left;
+    cursor: pointer;
+    border-radius: 8px;
+    font-size: 14px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.dropdown {
+    position: absolute;
+    bottom: calc(100% + 10px);
+    left: 0; right: 0;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    display: none;
+    z-index: 2000;
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.dropdown.show { display: block; animation: fadeInUp 0.2s ease; }
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.dropdown a, .dropdown button {
+    display: block;
+    width: 100%;
+    padding: 12px 16px;
+    border: none;
+    background: #fff;
+    text-align: left;
+    font-size: 13px;
+    color: #374151;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.dropdown a:hover, .dropdown button:hover { background: #f9fafb; color: var(--accent-blue); }
+
+/* ================= MAIN CONTENT ================= */
+.main {
+    margin-left: var(--sidebar-width);
+    margin-top: var(--topbar-height);
+    padding: 24px;
+    min-height: calc(100vh - var(--topbar-height) - var(--footer-height));
+}
+
+/* ================= CARDS ================= */
+.card-box {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(0,0,0,0.05);
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-box:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+}
+
+/* ================= SHINY EFFECT ================= */
+.shiny-icon { position: relative; overflow: hidden; }
+.shiny-icon::before {
+    content: "";
+    position: absolute;
+    top: 0; left: -100%;
+    width: 50%; height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.3), transparent);
+    transform: skewX(-25deg);
+    animation: shine 10s infinite;
+}
+
+@keyframes shine {
+    0% { left: -100%; }
+    20% { left: 100%; }
+    100% { left: 100%; }
+}
+
+/* ================= FOOTER ================= */
+.footer {
+    position: fixed;
+    bottom: 0; left: var(--sidebar-width); right: 0;
+    height: var(--footer-height);
+    background: #fff;
+    border-top: 1px solid #e5e7eb;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    font-size: 12px;
+    color: #6b7280;
+    z-index: 1000;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOADING SCREEN -->
+<div id="loadingScreen">
+    <div class="loader-circle"></div>
+    <div style="font-weight: 500; letter-spacing: 0.5px;">MSWD GAD System</div>
+</div>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+    <div class="sidebar-content">
+
+        <div class="sidebar-title">Main Menu</div>
+
+        <a href="{{ route('dashboard') }}" class="sidebar-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">
+            <img src="{{ asset('images/dashboard.png') }}" class="sidebar-icon">
+            <span>Dashboard</span>
+        </a>
+
+        <!-- Application Submenu -->
+        <div class="menu-group">
+            <a href="javascript:void(0)" onclick="toggleMenu('applicationMenu', this)" class="sidebar-link">
+                <img src="{{ asset('images/applications.png') }}" class="sidebar-icon">
+                <span>Applications</span>
+                <i class="menu-arrow">›</i>
+            </a>
+            <div id="applicationMenu" class="sub-menu">
+                <a href="{{ route('clients.index') }}">All Records</a>
+                <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.05); margin: 5px 0;">
+                <a href="{{ route('general-intake.index') }}">General Intake Form</a>
+                @php
+                    $forms = [
+                        'indigency-scorecard' => 'Indigency Scorecard',
+                        'scholarship-application' => 'Scholarship App',
+                        'pwd-cash-gift' => 'PWD Cash Gift',
+                        'scholarship-indigency' => 'Scholarship Indigency',
+                        'aics-info-sheet' => 'AICS Info Sheet',
+                        'ineligibility-certificate' => 'Ineligibility Cert',
+                        'pwd-registry' => 'PWD Registry',
+                        'identification-registration' => 'ID Registration',
+                        'solo-parent-annex-b' => 'Solo Parent Annex B',
+                        'solo-parent-application' => 'Solo Parent App',
+                        'application-form' => 'General App Form'
+                    ];
+                @endphp
+                @foreach($forms as $slug => $label)
+                    <a href="{{ route('applications.show', $slug) }}">{{ $label }}</a>
+                @endforeach
+            </div>
+        </div>
+
+        <div class="sidebar-title">Management</div>
+
+        <a href="javascript:void(0)" onclick="toggleMenu('userMenu', this)" class="sidebar-link shiny-icon">
+            <img src="{{ asset('images/users.png') }}" class="sidebar-icon">
+            <span>Users</span> <i class="menu-arrow">›</i>
+        </a>
+        <div id="userMenu" class="sub-menu">
+            <a href="{{ route('users.index') }}">User List</a>
+        </div>
+
+        <a href="javascript:void(0)" onclick="toggleMenu('formsMenu', this)" class="sidebar-link shiny-icon">
+            <img src="{{ asset('images/forms.png') }}" class="sidebar-icon">
+            <span>Forms</span> <i class="menu-arrow">›</i>
+        </a>
+        <div id="formsMenu" class="sub-menu">
+            <a href="{{ route('forms.index') }}">Manage Forms</a>
+        </div>
+
+        <a href="javascript:void(0)" onclick="toggleMenu('importMenu', this)" class="sidebar-link shiny-icon">
+            <img src="{{ asset('images/import-export.png') }}" class="sidebar-icon">
+            <span>Data Exchange</span> <i class="menu-arrow">›</i>
+        </a>
+        <div id="importMenu" class="sub-menu">
+            <a href="{{ route('import-export.index') }}">Import/Export Hub</a>
+        </div>
+
+        <a href="{{ route('activity.index') }}" class="sidebar-link shiny-icon">
+            <img src="{{ asset('images/dashboard.png') }}" class="sidebar-icon">
+            <span>System Activity</span>
+        </a>
+
+    </div>
+
+    @auth
+    <div class="sidebar-footer">
+        <div class="user-menu">
+            <button type="button" class="user-btn" onclick="toggleUserMenu(event)">
+                <span>{{ Auth::user()->name }}</span>
+                <span style="font-size: 10px;">▼</span>
+            </button>
+
+            <div id="userDropdown" class="dropdown">
+                <a href="{{ route('profile.edit') }}">My Profile</a>
+                <a href="{{ route('settings.index') }}">System Settings</a>
+                <hr style="margin: 4px 0; border: 0; border-top: 1px solid #eee;">
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit" class="logout-btn">Sign Out</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    @endauth
+</aside>
+
+<!-- TOPBAR -->
+<header class="topbar">
+    <div class="topbar-left">
+        <div class="topbar-logo">
+            <img src="{{ asset('images/mswdlogo.jpg') }}" alt="MSWD logo">
+        </div>
+        <div>
+            <div style="font-weight: 700; font-size: 14px; letter-spacing: 0.3px;">MUNICIPAL SOCIAL WELFARE AND DEVELOPMENT</div>
+            <div style="font-size: 10px; opacity: 0.8; font-weight: 500;">GENDER AND DEVELOPMENT UNIT</div>
+        </div>
+    </div>
+</header>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+    @isset($slot)
+        {{ $slot }}
+    @else
+        @yield('content')
+    @endisset
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div style="font-weight: 600;">MSWD GAD SYSTEM</div>
+    <div id="clock" style="font-family: 'Courier New', monospace; font-weight: bold;"></div>
+</footer>
+
+<script>
+/**
+ * UI CONTROLS
+ */
+
+// Loading Screen Fade Out
+window.addEventListener('load', () => {
+    const loader = document.getElementById('loadingScreen');
+    if (loader) {
+        loader.style.transition = 'opacity 0.5s ease';
+        loader.style.opacity = '0';
+        setTimeout(() => loader.style.display = 'none', 500);
+    }
+});
+
+// Failsafe for loader
+setTimeout(() => {
+    const loader = document.getElementById('loadingScreen');
+    if (loader && loader.style.display !== 'none') {
+        loader.style.display = 'none';
+    }
+}, 4000);
+
+// Sidebar Submenus
+function toggleMenu(id, el) {
+    const menu = document.getElementById(id);
+    if (!menu) return;
+
+    const isShowing = menu.classList.contains('show');
+
+    // Toggle menu
+    menu.classList.toggle('show');
+    el.classList.toggle('open');
+}
+
+// User Profile Dropdown
+function toggleUserMenu(e) {
+    if (e) e.stopPropagation();
+    const dropdown = document.getElementById('userDropdown');
+    if (dropdown) dropdown.classList.toggle('show');
+}
+
+// Global Click Listener for Dropdowns
+document.addEventListener('click', (e) => {
+    const userDropdown = document.getElementById('userDropdown');
+    if (userDropdown && !e.target.closest('.user-menu')) {
+        userDropdown.classList.remove('show');
+    }
+});
+
+// Real-time Clock (DATE + TIME)
+function updateClock() {
+    const clockEl = document.getElementById('clock');
+    if (clockEl) {
+        const now = new Date();
+
+        clockEl.innerText = now.toLocaleString('en-US', { 
+            hour12: true,
+            year: 'numeric',
+            month: 'long',   // Full month (e.g., May)
+            day: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit'
+        });
+    }
+}
+
+// Run clock
+setInterval(updateClock, 1000);
+updateClock();
+</script>
+
+</body>
+</html>

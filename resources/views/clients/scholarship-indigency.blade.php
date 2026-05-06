@@ -1,0 +1,9 @@
+@extends('layouts.app')
+
+@section('content')
+
+@include('clients.applications._template', [
+    'formTitle' => 'Scholarship Indigency Assessment'
+])
+
+@endsection
