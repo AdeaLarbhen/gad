@@ -56,7 +56,7 @@
                     @endphp
 
                     @foreach($modules as $m)
-                        <a href="{{ $m['slug'] === 'general-intake' ? route('general-intake.index') : route('applications.show', $m['slug']) }}"
+                        <a href="{{ $m['slug'] === 'general-intake' ? route('general-intake.index') : ($m['slug'] === 'scholarship-indigency' ? route('scholarship-indigency.index') : route('applications.show', $m['slug'])) }}"
                            class="block border rounded-xl p-3 hover:border-blue-300 hover:bg-blue-50 transition">
                             <div class="text-sm font-semibold text-gray-800">{{ $m['label'] }}</div>
                             <div class="text-xs text-gray-500 mt-1">{{ $m['slug'] === 'general-intake' ? 'Open intake records' : 'Open printable form' }}</div>

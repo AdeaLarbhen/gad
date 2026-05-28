@@ -9,6 +9,7 @@ use App\Http\Controllers\FormController;
 use App\Http\Controllers\GeneralIntakeFormController;
 use App\Http\Controllers\ImportExportController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ScholarshipIndigencyController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -71,6 +72,21 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/{form}', [ApplicationFormController::class, 'show'])
             ->name('show');
 
+    });
+
+    /*
+    |--------------------------------------------------------------------------
+    | SCHOLARSHIP INDIGENCY MODULE
+    |--------------------------------------------------------------------------
+    */
+    Route::prefix('scholarship-indigency')->name('scholarship-indigency.')->group(function () {
+        Route::get('/', [ScholarshipIndigencyController::class, 'index'])->name('index');
+        Route::get('/create', [ScholarshipIndigencyController::class, 'create'])->name('create');
+        Route::post('/', [ScholarshipIndigencyController::class, 'store'])->name('store');
+        Route::get('/{scholarshipIndigency}/edit', [ScholarshipIndigencyController::class, 'edit'])->name('edit');
+        Route::put('/{scholarshipIndigency}', [ScholarshipIndigencyController::class, 'update'])->name('update');
+        Route::delete('/{scholarshipIndigency}', [ScholarshipIndigencyController::class, 'destroy'])->name('destroy');
+        Route::get('/{scholarshipIndigency}', [ScholarshipIndigencyController::class, 'show'])->name('show');
     });
 
     /*

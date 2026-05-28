@@ -134,8 +134,8 @@ class DashboardController extends Controller
             [
                 'label' => 'Scholarship Indigency',
                 'count' => $scholarshipIndigencyCount,
-                'url' => route('applications.show', 'scholarship-indigency'),
-                'hint' => 'MSWD clients (scholarship + indigency)',
+                'url' => route('scholarship-indigency.index'),
+                'hint' => 'IAS for Scholarship Program records',
             ],
             [
                 'label' => 'AICS Info Sheet',

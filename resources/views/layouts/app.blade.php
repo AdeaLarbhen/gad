@@ -320,12 +320,12 @@ body {
                 <a href="{{ route('clients.index') }}">All Records</a>
                 <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.05); margin: 5px 0;">
                 <a href="{{ route('general-intake.index') }}">General Intake Form</a>
+                <a href="{{ route('scholarship-indigency.index') }}" class="{{ request()->routeIs('scholarship-indigency.*') ? 'active' : '' }}">Scholarship Indigency</a>
                 @php
                     $forms = [
                         'indigency-scorecard' => 'Indigency Scorecard',
                         'scholarship-application' => 'Scholarship App',
                         'pwd-cash-gift' => 'PWD Cash Gift',
-                        'scholarship-indigency' => 'Scholarship Indigency',
                         'aics-info-sheet' => 'AICS Info Sheet',
                         'ineligibility-certificate' => 'Ineligibility Cert',
                         'pwd-registry' => 'PWD Registry',
