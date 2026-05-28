@@ -324,6 +324,12 @@
 
             </table>
 
+            @if($recentClients->hasPages())
+                <div class="mt-3">
+                    {{ $recentClients->links() }}
+                </div>
+            @endif
+
         </div>
 
     </div>
