@@ -59,9 +59,7 @@ class DashboardController extends Controller
             ->whereRaw('TIMESTAMPDIFF(YEAR, birthdate, ?) BETWEEN 18 AND 59', [$today])
             ->count();
 
-        $recentClients = Client::latest()
-            ->take(5)
-            ->get();
+        $recentClients = Client::latest()->paginate(4, ['*'], 'recent_page');
 
         $appointments = Appointment::whereDate('appointment_date', '>=', $today)
             ->orderBy('appointment_date', 'asc')
