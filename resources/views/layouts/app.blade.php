@@ -13,7 +13,7 @@
 /* ================= ROOT VARIABLES ================= */
 :root {
     --sidebar-bg: #0b1b3a;
-    --sidebar-width: 230px;
+    --sidebar-width: 210px;
     --topbar-bg: #1e3a8a;
     --topbar-height: 60px;
     --footer-height: 40px;
@@ -235,14 +235,14 @@ body {
 .main {
     margin-left: var(--sidebar-width);
     margin-top: var(--topbar-height);
-    padding: 24px;
+    padding: 16px;
     min-height: calc(100vh - var(--topbar-height) - var(--footer-height));
 }
 
 /* ================= CARDS ================= */
 .card-box {
     background: #fff;
-    padding: 20px;
+    padding: 16px;
     border-radius: 12px;
     border: 1px solid rgba(0,0,0,0.05);
     box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);

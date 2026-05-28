@@ -115,9 +115,9 @@
     }
 </style>
 
-<div class="grid grid-cols-12 gap-6">
+<div class="grid grid-cols-12 gap-4">
 
-    <div class="col-span-8">
+    <div class="col-span-7">
         <div class="card-box" style="display:flex;justify-content:space-between;align-items:center;border-left:5px solid #1e3a8a;padding:22px;">
             <div>
                 <div style="font-size:22px;font-weight:800;">Dashboard Overview</div>
@@ -126,7 +126,7 @@
         </div>
     </div>
 
-    <div class="col-span-4">
+    <div class="col-span-5">
         <div class="card-box notif-card" id="dashboardNotifCard">
             <div class="notif-wrapper">
                 <div>
@@ -167,11 +167,11 @@
     </div>
 
     <!-- ================= LEFT  ================= -->
-    <div class="col-span-8 flex flex-col gap-5">
+    <div class="col-span-7 flex flex-col gap-4">
 
         <!-- ================= STATS ================= -->
         <div class="card-box">
-            <div class="grid grid-cols-4 gap-4">
+            <div class="grid grid-cols-2 xl:grid-cols-4 gap-3">
 
                 <div class="card-box flex items-center gap-3">
                     <div class="w-11 h-11 flex items-center justify-center bg-gray-100 rounded-xl">
@@ -214,7 +214,7 @@
                 </div>
             </div>
 
-            <div class="grid grid-cols-3 gap-4 mt-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-3">
                 <div class="card-box flex items-center gap-3">
                     <div class="w-11 h-11 flex items-center justify-center bg-gray-100 rounded-xl">
                         <img src="{{ asset('images/senior.png') }}" class="w-6 h-6">
@@ -329,7 +329,7 @@
     </div>
 
     <!-- ================= RIGHT SIDE ================= -->
-    <div class="col-span-4 flex flex-col gap-5">
+    <div class="col-span-5 flex flex-col gap-4">
 
         <!-- CALENDAR -->
         <div class="card-box relative">
