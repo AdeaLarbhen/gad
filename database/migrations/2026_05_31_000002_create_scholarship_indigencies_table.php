@@ -59,9 +59,9 @@ return new class extends Migration
 
             $table->timestamps();
 
-            $table->index(['application_status', 'created_at']);
-            $table->index(['applicant_surname', 'applicant_given_name']);
-            $table->index(['total_score', 'priority_category']);
+            $table->index(['application_status', 'created_at'], 'si_status_created_idx');
+            $table->index(['applicant_surname', 'applicant_given_name'], 'si_name_idx');
+            $table->index(['total_score', 'priority_category'], 'si_score_category_idx');
         });
     }
 
